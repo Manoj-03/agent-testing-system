@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Agent Test Trend Report</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f5f5f5;
+    }
+
+    h1, h2 {
+      color: #333;
+    }
+
+    .summary {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      min-width: 180px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .chart-container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #333;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Agent-Based Test Trend Dashboard</h1>
+
+  <div class="summary">
+    <div class="card">
+      <h2>18</h2>
+      <p>Total Runs</p>
+    </div>
+
+    <div class="card">
+      <h2>68.89%</h2>
+      <p>Average Pass Rate</p>
+    </div>
+
+    <div class="card">
+      <h2>0.00%</h2>
+      <p>Average Failure Rate</p>
+    </div>
+
+    <div class="card">
+      <h2>NaN%</h2>
+      <p>Average Flaky Rate</p>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h2>Pass Rate Trend</h2>
+    <canvas id="passChart"></canvas>
+  </div>
+
+  <div class="chart-container">
+    <h2>Failure Rate Trend</h2>
+    <canvas id="failureChart"></canvas>
+  </div>
+
+  <div class="chart-container">
+    <h2>Flaky Rate Trend</h2>
+    <canvas id="flakyChart"></canvas>
+  </div>
+
+  <div class="chart-container">
+    <h2>Total Tests Trend</h2>
+    <div class="chart-container">
+        <h2>Average Execution Duration Trend</h2>
+        <canvas id="durationChart"></canvas>
+    </div>
+    <canvas id="totalChart"></canvas>
+  </div>
+
+  <h2>Run History</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Run ID</th>
+        <th>Total</th>
+        <th>Passed</th>
+        <th>Failed</th>
+        <th>Skipped</th>
+        <th>Flaky</th>
+        <th>Pass %</th>
+        <th>Failure %</th>
+        <th>Flaky %</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      
+    <tr>
+      <td>RUN_2026-05-27T12-11-09-901Z</td>
+      <td>10</td>
+      <td>6</td>
+      <td>0</td>
+      <td>4</td>
+      <td>undefined</td>
+      <td>60.00%</td>
+      <td>0.00%</td>
+      <td>NaN%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-27T12-34-58-639Z</td>
+      <td>10</td>
+      <td>6</td>
+      <td>0</td>
+      <td>4</td>
+      <td>undefined</td>
+      <td>60.00%</td>
+      <td>0.00%</td>
+      <td>NaN%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-27T12-38-42-868Z</td>
+      <td>10</td>
+      <td>6</td>
+      <td>0</td>
+      <td>4</td>
+      <td>undefined</td>
+      <td>60.00%</td>
+      <td>0.00%</td>
+      <td>NaN%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-27T12-58-09-480Z</td>
+      <td>10</td>
+      <td>6</td>
+      <td>0</td>
+      <td>4</td>
+      <td>undefined</td>
+      <td>60.00%</td>
+      <td>0.00%</td>
+      <td>NaN%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-27T14-00-32-243Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>undefined</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>NaN%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-27T14-05-50-025Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>undefined</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>NaN%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-27T14-06-47-233Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>undefined</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>NaN%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-27T14-07-50-667Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>undefined</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>NaN%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-27T14-16-37-576Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>0</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-27T14-26-48-348Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>0</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-28T11-49-13-392Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>0</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-28T12-28-55-510Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>0</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-28T12-29-53-446Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>0</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-28T13-44-10-358Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>0</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-28T13-49-57-875Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>0</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-28T13-56-55-788Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>0</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-05-28T14-00-44-350Z</td>
+      <td>13</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>0</td>
+      <td>69.23%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    <tr>
+      <td>RUN_2026-06-03T10-20-02-399Z</td>
+      <td>9</td>
+      <td>9</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.00%</td>
+      <td>0.00%</td>
+      <td>0.00%</td>
+    </tr>
+  
+    </tbody>
+  </table>
+
+  <script>
+    const labels = ["RUN_2026-05-27T12-11-09-901Z","RUN_2026-05-27T12-34-58-639Z","RUN_2026-05-27T12-38-42-868Z","RUN_2026-05-27T12-58-09-480Z","RUN_2026-05-27T14-00-32-243Z","RUN_2026-05-27T14-05-50-025Z","RUN_2026-05-27T14-06-47-233Z","RUN_2026-05-27T14-07-50-667Z","RUN_2026-05-27T14-16-37-576Z","RUN_2026-05-27T14-26-48-348Z","RUN_2026-05-28T11-49-13-392Z","RUN_2026-05-28T12-28-55-510Z","RUN_2026-05-28T12-29-53-446Z","RUN_2026-05-28T13-44-10-358Z","RUN_2026-05-28T13-49-57-875Z","RUN_2026-05-28T13-56-55-788Z","RUN_2026-05-28T14-00-44-350Z","RUN_2026-06-03T10-20-02-399Z"];
+
+    new Chart(document.getElementById("passChart"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [{
+          label: "Pass Rate %",
+          data: [60,60,60,60,69.23,69.23,69.23,69.23,69.23,69.23,69.23,69.23,69.23,69.23,69.23,69.23,69.23,100],
+          borderWidth: 2
+        }]
+      }
+    });
+
+    new Chart(document.getElementById("failureChart"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [{
+          label: "Failure Rate %",
+          data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          borderWidth: 2
+        }]
+      }
+    });
+
+    new Chart(document.getElementById("flakyChart"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [{
+          label: "Flaky Rate %",
+          data: [null,null,null,null,null,null,null,null,0,0,0,0,0,0,0,0,0,0],
+          borderWidth: 2
+        }]
+      }
+    });
+
+    new Chart(document.getElementById("totalChart"), {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Total Tests",
+          data: [10,10,10,10,13,13,13,13,13,13,13,13,13,13,13,13,13,9],
+          borderWidth: 2
+        }]
+      }
+    });
+    new Chart(document.getElementById("durationChart"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [{
+          label: "Average Duration (ms)",
+          data: [0,0,0,0,0,0,0,0,0,432.85,441.38,469.92,463.31,372.92,755.69,447.23,424.54,566.89],
+          borderWidth: 2
+        }]
+     }
+    });
+  </script>
+
+</body>
+</html>

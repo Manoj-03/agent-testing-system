@@ -1,0 +1,109 @@
+REQ_UI_LOGIN_001
+type: UI
+feature: login
+scenario: valid login
+url: https://www.saucedemo.com
+priority: High
+tags: smoke,ui,login
+expected: User should login successfully with valid credentials.
+steps:
+goto: /
+fill: #user-name = ui.validUser.username
+fill: #password = ui.validUser.password
+click: #login-button
+assertions:
+urlContains: inventory
+visible: .inventory_list
+
+REQ_UI_LOGIN_002
+type: UI
+feature: login
+scenario: invalid login
+url: https://www.saucedemo.com
+priority: High
+tags: smoke,ui,login
+expected: User should see error message for invalid credentials.
+steps:
+goto: /
+fill: #user-name = ui.invalidUser.username
+fill: #password = ui.invalidUser.password
+click: #login-button
+assertions:
+visible: .error-message-container
+textContains: [data-test="error"] = ui.invalidLoginError
+
+REQ_API_USER_001
+type: API
+method: GET
+endpoint: /users/1
+expectedStatus: 200
+schema: user
+expectedFields: id,email
+priority: High
+tags: smoke,api,user
+expected: API should return user details for valid user id.
+
+REQ_API_POST_001
+type: API
+method: POST
+endpoint: /posts
+bodyKey: createPost
+expectedStatus: 201
+schema: post
+expectedFields: title,userId
+priority: High
+tags: smoke,api,post
+expected: API should create post with valid payload.
+
+REQ_API_USER_002
+type: API
+method: GET
+endpoint: /users/999999
+expectedStatus: 404
+priority: Medium
+tags: negative,api,user
+expected: API should return 404 for invalid user id.
+
+REQ_API_POST_002
+type: API
+method: POST
+endpoint: /posts
+bodyKey: createPostMissingTitle
+expectedStatus: 201
+expectedFields: body,userId
+priority: Medium
+tags: negative,api,post
+expected: API should handle missing title in create post request.
+
+REQ_API_POST_003
+type: API
+method: PUT
+endpoint: /posts/1
+bodyKey: updatePost
+expectedStatus: 200
+schema: post
+expectedFields: title,body,userId
+priority: Medium
+tags: regression,api,post,put
+expected: API should update post using PUT request.
+
+REQ_API_POST_004
+type: API
+method: PATCH
+endpoint: /posts/1
+bodyKey: patchPost
+expectedStatus: 200
+expectedFields: title
+priority: Medium
+tags: regression,api,post,patch
+expected: API should partially update post using PATCH request.
+
+REQ_API_POST_005
+type: API
+method: DELETE
+endpoint: /posts/1
+expectedStatus: 200
+priority: Medium
+tags: regression,api,post,delete
+expected: API should delete post using DELETE request.
+

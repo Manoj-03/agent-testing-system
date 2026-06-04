@@ -1,0 +1,28 @@
+
+# Node modules
+node_modules/
+
+# Environment files
+.env
+.env.local
+
+# Playwright output and reports
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+reports/final-report.html
+reports/results.json
+reports/history/
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log

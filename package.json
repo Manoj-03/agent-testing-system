@@ -1,0 +1,37 @@
+{
+  "name": "agent-testing-system",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "planner": "ts-node agents/testPlannerAgent.ts",
+    "generator": "ts-node agents/testGeneratorAgent.ts",
+    "test": "playwright test",
+    "debug-agent": "ts-node agents/debuggingAgent.ts",
+    "report-agent": "ts-node agents/reportingAgent.ts",
+    "validate-cases": "ts-node agents/validationAgent.ts",
+    "defect-agent": "ts-node agents/defectAgent.ts",
+    "trend-agent": "ts-node agents/trendAgent.ts",
+    "agent-run": "npm run planner && npm run validate-cases && npm run generator && npm run test && npm run debug-agent && npm run report-agent && npm run defect-agent",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:negative": "playwright test --grep @negative",
+    "test:generated": "playwright test tests/ui/generated-login.spec.ts tests/api/generated-api.spec.ts",
+    "ai-planner": "ts-node agents/aiTestPlannerAgent.ts",
+    "ai-agent-run": "npm run ai-planner && npm run validate-cases && npm run generator && npm run test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.1",
+    "ts-node": "^10.9.2"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "dotenv": "^17.4.2"
+  }
+}

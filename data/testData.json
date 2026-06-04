@@ -1,0 +1,33 @@
+{
+   "ui":{
+      "validUser":{
+         "username":"standard_user",
+         "password":"secret_sauce"
+      },
+      "invalidUser":{
+         "username":"wrong_user",
+         "password":"wrong_password"
+      },
+      "invalidLoginError": "Username and password do not match"
+   },
+   "api":{
+      "createPost":{
+         "title":"QA Automation",
+         "body":"Learning Playwright API testing",
+         "userId":1
+      },
+      "createPostMissingTitle":{
+         "body":"Post without title",
+         "userId":1
+      },
+      "updatePost":{
+         "id":1,
+         "title":"Updated QA Automation",
+         "body":"Updated Playwright API testing",
+         "userId":1
+      },
+      "patchPost":{
+         "title":"Patched QA Automation"
+      }
+   }
+}

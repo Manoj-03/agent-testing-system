@@ -1,0 +1,112 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "requirementId",
+    "type",
+    "title",
+    "priority",
+    "tags",
+    "testType",
+    "expectedResult"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "requirementId": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["UI", "API"]
+    },
+    "feature": {
+      "type": "string"
+    },
+    "scenario": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "selector": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": ["action"],
+        "additionalProperties": true
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "selector": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": ["action"],
+        "additionalProperties": true
+      }
+    },
+    "method": {
+      "type": "string"
+    },
+    "endpoint": {
+      "type": "string"
+    },
+    "bodyKey": {
+      "type": "string"
+    },
+    "expectedStatus": {
+      "type": "number"
+    },
+    "schema": {
+      "type": "string"
+    },
+    "expectedFields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "priority": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "testType": {
+      "type": "string"
+    },
+    "expectedResult": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

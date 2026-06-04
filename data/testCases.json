@@ -1,0 +1,363 @@
+[
+  {
+    "feature": "login",
+    "scenario": "valid login",
+    "url": "",
+    "steps": [
+      {
+        "action": "goto",
+        "value": "/"
+      },
+      {
+        "action": "fill",
+        "selector": "#user-name",
+        "value": "ui.validUser.username"
+      },
+      {
+        "action": "fill",
+        "selector": "#password",
+        "value": "ui.validUser.password"
+      },
+      {
+        "action": "click",
+        "value": "#login-button"
+      }
+    ],
+    "assertions": [
+      {
+        "action": "urlContains",
+        "value": "inventory"
+      },
+      {
+        "action": "visible",
+        "value": ".inventory_list"
+      }
+    ],
+    "method": "",
+    "endpoint": "",
+    "bodyKey": "",
+    "schema": "",
+    "expectedFields": [],
+    "id": "TC_UI_001",
+    "requirementId": "REQ_UI_LOGIN_001",
+    "type": "UI",
+    "title": "User should login successfully with valid credentials.",
+    "priority": "High",
+    "tags": [
+      "smoke",
+      "ui",
+      "login"
+    ],
+    "testType": "Smoke",
+    "expectedResult": "User logged in successfully"
+  },
+  {
+    "feature": "login",
+    "scenario": "invalid login",
+    "url": "",
+    "steps": [
+      {
+        "action": "goto",
+        "value": "/"
+      },
+      {
+        "action": "fill",
+        "selector": "#user-name",
+        "value": "ui.invalidUser.username"
+      },
+      {
+        "action": "fill",
+        "selector": "#password",
+        "value": "ui.invalidUser.password"
+      },
+      {
+        "action": "click",
+        "value": "#login-button"
+      }
+    ],
+    "assertions": [
+      {
+        "action": "visible",
+        "value": ".error-message-container"
+      },
+      {
+        "action": "textContains",
+        "selector": "[data-test=\"error\"]",
+        "value": "ui.invalidLoginError"
+      }
+    ],
+    "method": "",
+    "endpoint": "",
+    "bodyKey": "",
+    "schema": "",
+    "expectedFields": [],
+    "id": "TC_UI_002",
+    "requirementId": "REQ_UI_LOGIN_002",
+    "type": "UI",
+    "title": "User should see error message for invalid credentials.",
+    "priority": "High",
+    "tags": [
+      "smoke",
+      "ui",
+      "login"
+    ],
+    "testType": "Smoke",
+    "expectedResult": "Error message displayed"
+  },
+  {
+    "feature": "",
+    "scenario": "",
+    "url": "",
+    "steps": [],
+    "assertions": [
+      {
+        "action": "statusCode",
+        "value": 200
+      },
+      {
+        "action": "bodyContains",
+        "selector": "id",
+        "value": "1"
+      },
+      {
+        "action": "bodyContains",
+        "selector": "email",
+        "value": "user@example.com"
+      }
+    ],
+    "method": "GET",
+    "endpoint": "/users/1",
+    "bodyKey": "",
+    "schema": "user",
+    "expectedFields": [
+      "id",
+      "email"
+    ],
+    "id": "TC_API_001",
+    "requirementId": "REQ_API_USER_001",
+    "type": "API",
+    "expectedStatus": 200,
+    "priority": "High",
+    "tags": [
+      "smoke",
+      "api",
+      "user"
+    ],
+    "testType": "Smoke",
+    "expectedResult": "User details retrieved successfully"
+  },
+  {
+    "feature": "",
+    "scenario": "",
+    "url": "",
+    "steps": [],
+    "assertions": [
+      {
+        "action": "statusCode",
+        "value": 404
+      }
+    ],
+    "method": "GET",
+    "endpoint": "/users/999999",
+    "bodyKey": "",
+    "schema": "",
+    "expectedFields": [],
+    "id": "TC_API_002",
+    "requirementId": "REQ_API_USER_002",
+    "type": "API",
+    "expectedStatus": 404,
+    "priority": "Medium",
+    "tags": [
+      "negative",
+      "api",
+      "user"
+    ],
+    "testType": "Negative",
+    "expectedResult": "404 returned for invalid user id"
+  },
+  {
+    "feature": "",
+    "scenario": "",
+    "url": "",
+    "steps": [],
+    "assertions": [
+      {
+        "action": "statusCode",
+        "value": 201
+      },
+      {
+        "action": "bodyContains",
+        "selector": "title",
+        "value": "Test Post"
+      },
+      {
+        "action": "bodyContains",
+        "selector": "userId",
+        "value": "1"
+      }
+    ],
+    "method": "POST",
+    "endpoint": "/posts",
+    "bodyKey": "createPost",
+    "schema": "post",
+    "expectedFields": [
+      "title",
+      "userId"
+    ],
+    "id": "TC_API_003",
+    "requirementId": "REQ_API_POST_001",
+    "type": "API",
+    "expectedStatus": 201,
+    "priority": "High",
+    "tags": [
+      "smoke",
+      "api",
+      "post"
+    ],
+    "testType": "Smoke",
+    "expectedResult": "Post created successfully"
+  },
+  {
+    "feature": "",
+    "scenario": "",
+    "url": "",
+    "steps": [],
+    "assertions": [
+      {
+        "action": "statusCode",
+        "value": 201
+      },
+      {
+        "action": "bodyContains",
+        "selector": "body",
+        "value": "Test Body"
+      }
+    ],
+    "method": "POST",
+    "endpoint": "/posts",
+    "bodyKey": "createPostMissingTitle",
+    "schema": "",
+    "expectedFields": [],
+    "id": "TC_API_004",
+    "requirementId": "REQ_API_POST_002",
+    "type": "API",
+    "expectedStatus": 201,
+    "priority": "Medium",
+    "tags": [
+      "negative",
+      "api",
+      "post"
+    ],
+    "testType": "Negative",
+    "expectedResult": "Post created with missing title"
+  },
+  {
+    "feature": "",
+    "scenario": "",
+    "url": "",
+    "steps": [],
+    "assertions": [
+      {
+        "action": "statusCode",
+        "value": 200
+      },
+      {
+        "action": "bodyContains",
+        "selector": "title",
+        "value": "Updated Post"
+      },
+      {
+        "action": "bodyContains",
+        "selector": "body",
+        "value": "Test Body"
+      }
+    ],
+    "method": "PUT",
+    "endpoint": "/posts/1",
+    "bodyKey": "updatePost",
+    "schema": "post",
+    "expectedFields": [
+      "title",
+      "body",
+      "userId"
+    ],
+    "id": "TC_API_005",
+    "requirementId": "REQ_API_POST_003",
+    "type": "API",
+    "expectedStatus": 200,
+    "priority": "Medium",
+    "tags": [
+      "regression",
+      "api",
+      "post",
+      "put"
+    ],
+    "testType": "Regression",
+    "expectedResult": "Post updated successfully using PUT request"
+  },
+  {
+    "feature": "",
+    "scenario": "",
+    "url": "",
+    "steps": [],
+    "assertions": [
+      {
+        "action": "statusCode",
+        "value": 200
+      },
+      {
+        "action": "bodyContains",
+        "selector": "title",
+        "value": "Test Post"
+      }
+    ],
+    "method": "PATCH",
+    "endpoint": "/posts/1",
+    "bodyKey": "patchPost",
+    "schema": "",
+    "expectedFields": [],
+    "id": "TC_API_006",
+    "requirementId": "REQ_API_POST_004",
+    "type": "API",
+    "expectedStatus": 200,
+    "priority": "Medium",
+    "tags": [
+      "regression",
+      "api",
+      "post",
+      "patch"
+    ],
+    "testType": "Regression",
+    "expectedResult": "Post partially updated successfully using PATCH request"
+  },
+  {
+    "feature": "",
+    "scenario": "",
+    "url": "",
+    "steps": [],
+    "assertions": [
+      {
+        "action": "statusCode",
+        "value": 200
+      }
+    ],
+    "method": "DELETE",
+    "endpoint": "/posts/1",
+    "bodyKey": "",
+    "schema": "",
+    "expectedFields": [],
+    "id": "TC_API_007",
+    "requirementId": "REQ_API_POST_005",
+    "type": "API",
+    "expectedStatus": 200,
+    "priority": "Medium",
+    "tags": [
+      "regression",
+      "api",
+      "post",
+      "delete"
+    ],
+    "testType": "Regression",
+    "expectedResult": "Post deleted successfully using DELETE request"
+  }
+]
