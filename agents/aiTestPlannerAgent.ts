@@ -63,6 +63,14 @@ function normalizeTestCase(tc: any) {
     normalized.title ||
     "";
 
+  normalized.title =
+    normalized.title ||
+    normalized.expectedResult ||
+    normalized.expected ||
+    normalized.scenario ||
+    normalized.feature ||
+    "";
+
   normalized.tags = Array.isArray(normalized.tags)
     ? normalized.tags
     : [];

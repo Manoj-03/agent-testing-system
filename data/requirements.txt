@@ -107,3 +107,28 @@ priority: Medium
 tags: regression,api,post,delete
 expected: API should delete post using DELETE request.
 
+REQ_UI_CHECKOUT_001
+type: UI
+feature: checkout
+scenario: select product and complete purchase
+url: https://www.saucedemo.com
+priority: High
+tags: smoke,ui,checkout
+expected: User should login, select a product, complete checkout, and finish the purchase successfully.
+steps:
+goto: /
+fill: #user-name = ui.validUser.username
+fill: #password = ui.validUser.password
+click: #login-button
+click: .inventory_item:first-child .btn_inventory
+click: .shopping_cart_link
+click: #checkout
+fill: #first-name = ui.checkoutUser.firstName
+fill: #last-name = ui.checkoutUser.lastName
+fill: #postal-code = ui.checkoutUser.postalCode
+click: #continue
+click: #finish
+assertions:
+urlContains: checkout-complete
+visible: .complete-header
+

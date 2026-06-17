@@ -4,8 +4,12 @@ const testCases = JSON.parse(
   fs.readFileSync("data/testCases.json", "utf-8")
 );
 
-const generatedUiPath = "tests/ui/generated-login.spec.ts";
-const generatedApiPath = "tests/api/generated-api.spec.ts";
+const generatedUiDir = "tests/ui/generated";
+const generatedApiDir = "tests/api/generated";
+
+function sanitizeFileName(name: string) {
+  return name.replace(/[^a-zA-Z0-9_-]/g, "_").toLowerCase();
+}
 
 function formatTags(tags: string[]) {
   if (!tags || tags.length === 0) {
@@ -128,45 +132,27 @@ function generateUiAssertion(assertion: any) {
   return `  // Unsupported assertion: ${jsString(JSON.stringify(assertion))}`;
 }
 
-let uiTestContent = `
-import { test, expect } from "@playwright/test";
-import { ENV } from "../../config/env";
 
-const testData = require("../../data/testData.json");
+function buildUiTestFile(tc: any) {
+  const uiBaseUrl = tc.url
+    ? jsString(tc.url)
+    : "ENV.uiBaseUrl";
 
-`;
+  const steps = tc.steps
+    .map((step: any) => generateUiStep(step, tc))
+    .join("\n");
 
-let apiTestContent = `
-import { test, expect } from "@playwright/test";
-import { ENV } from "../../config/env";
+  const assertions = tc.assertions
+    .map((assertion: any) => generateUiAssertion(assertion))
+    .join("\n");
 
-const Ajv = require("ajv");
-const testData = require("../../data/testData.json");
-const userSchema = require("../../schemas/api/user.schema.json");
-const postSchema = require("../../schemas/api/post.schema.json");
+  return `import { test, expect } from "@playwright/test";
+import { ENV } from "../../../config/env";
 
-const ajv = new Ajv();
+const testData = require("../../../data/testData.json");
 
-`;
 
-for (const tc of testCases) {
-  const tags = formatTags(tc.tags);
-
-  if (tc.type === "UI") {
-    const uiBaseUrl = tc.url
-      ? jsString(tc.url)
-      : "ENV.uiBaseUrl";
-
-    const steps = tc.steps
-      .map((step: any) => generateUiStep(step, tc))
-      .join("\n");
-
-    const assertions = tc.assertions
-      .map((assertion: any) => generateUiAssertion(assertion))
-      .join("\n");
-
-    uiTestContent += `
-test("${tc.id} - ${tc.title} ${tags}", async ({ page }) => {
+test("${tc.id} - ${tc.title} ${formatTags(tc.tags)}", async ({ page }) => {
   const uiBaseUrl = ${uiBaseUrl};
 
 ${steps}
@@ -174,15 +160,25 @@ ${steps}
 ${assertions}
 });
 `;
-  }
+}
 
-  if (tc.type === "API") {
-    const apiCall = generateApiCall(tc);
-    const schemaValidation = generateSchemaValidation(tc);
-    const fieldAssertions = generateExpectedFieldAssertions(tc);
+function buildApiTestFile(tc: any) {
+  const apiCall = generateApiCall(tc);
+  const schemaValidation = generateSchemaValidation(tc);
+  const fieldAssertions = generateExpectedFieldAssertions(tc);
 
-    apiTestContent += `
-test("${tc.id} - ${tc.title} ${tags}", async ({ request }) => {
+  return `import { test, expect } from "@playwright/test";
+import { ENV } from "../../../config/env";
+
+const Ajv = require("ajv");
+const testData = require("../../../data/testData.json");
+const userSchema = require("../../../schemas/api/user.schema.json");
+const postSchema = require("../../../schemas/api/post.schema.json");
+
+const ajv = new Ajv();
+
+
+test("${tc.id} - ${tc.title} ${formatTags(tc.tags)}", async ({ request }) => {
   const startTime = Date.now();
 
   const response = ${apiCall};
@@ -203,14 +199,44 @@ ${fieldAssertions}`
   }
 });
 `;
+}
+
+fs.rmSync(generatedUiDir, { recursive: true, force: true });
+fs.rmSync(generatedApiDir, { recursive: true, force: true });
+fs.mkdirSync(generatedUiDir, { recursive: true });
+fs.mkdirSync(generatedApiDir, { recursive: true });
+
+fs.rmSync("tests/ui/generated-login.spec.ts", { force: true });
+fs.rmSync("tests/api/generated-api.spec.ts", { force: true });
+
+let generatedUiCount = 0;
+let generatedApiCount = 0;
+
+for (const tc of testCases) {
+  if (!tc.requirementId && !tc.id) {
+    continue;
+  }
+
+  const fileName = sanitizeFileName(tc.requirementId || tc.id);
+
+  if (tc.type === "UI") {
+    const filePath = `${generatedUiDir}/${fileName}.spec.ts`;
+    fs.writeFileSync(filePath, buildUiTestFile(tc));
+    console.log(`Generated ${filePath}`);
+    generatedUiCount++;
+    continue;
+  }
+
+  if (tc.type === "API") {
+    const filePath = `${generatedApiDir}/${fileName}.spec.ts`;
+    fs.writeFileSync(filePath, buildApiTestFile(tc));
+    console.log(`Generated ${filePath}`);
+    generatedApiCount++;
   }
 }
 
-fs.writeFileSync(generatedUiPath, uiTestContent);
-fs.writeFileSync(generatedApiPath, apiTestContent);
-
 console.log(
-  "Playwright test files generated successfully using dynamic UI and API generation"
+  `Playwright test files generated successfully: ${generatedUiCount} UI file(s), ${generatedApiCount} API file(s)`
 );
 
 export {};

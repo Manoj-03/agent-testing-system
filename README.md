@@ -403,6 +403,23 @@ npx playwright install
 
 ---
 
+## Environment Variables
+
+Create a local `.env` file from the provided example before using AI planning.
+
+```bash
+cp .env.example .env
+```
+
+The AI client reads:
+
+- `LOCAL_LLM_URL` — local LLM endpoint (default: `http://localhost:11434`)
+- `LOCAL_LLM_MODEL` — Ollama model name (default: `llama3.1:8b`)
+
+`.env` is excluded from source control by `.gitignore`.
+
+---
+
 ## Install Ollama
 
 Download and install Ollama.
@@ -421,6 +438,23 @@ ollama pull llama3.1:8b
 
 ```bash
 ollama serve
+```
+
+---
+
+## Generated Test Output
+
+The `testGeneratorAgent` creates one Playwright spec file per requirement under:
+
+- `tests/ui/generated/`
+- `tests/api/generated/`
+
+Legacy generated artifacts are cleaned during generation so the generated directories remain current.
+
+Use the dedicated generated test runner when you want to execute only generated suite files:
+
+```bash
+npm run test:generated
 ```
 
 ---

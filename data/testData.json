@@ -8,6 +8,11 @@
          "username":"wrong_user",
          "password":"wrong_password"
       },
+      "checkoutUser":{
+         "firstName":"Test",
+         "lastName":"User",
+         "postalCode":"12345"
+      },
       "invalidLoginError": "Username and password do not match"
    },
    "api":{

@@ -18,7 +18,7 @@
     "test:smoke": "playwright test --grep @smoke",
     "test:regression": "playwright test --grep @regression",
     "test:negative": "playwright test --grep @negative",
-    "test:generated": "playwright test tests/ui/generated-login.spec.ts tests/api/generated-api.spec.ts",
+    "test:generated": "playwright test tests/ui/generated tests/api/generated",
     "ai-planner": "ts-node agents/aiTestPlannerAgent.ts",
     "ai-agent-run": "npm run ai-planner && npm run validate-cases && npm run generator && npm run test"
   },
@@ -26,6 +26,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@playwright/mcp": "^0.0.76",
     "@playwright/test": "^1.60.0",
     "@types/node": "^25.9.1",
     "ts-node": "^10.9.2"

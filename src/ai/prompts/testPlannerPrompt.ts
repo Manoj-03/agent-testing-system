@@ -13,6 +13,8 @@ Rules:
 - Generate UI tests for browser/user-flow requirements.
 - Generate API tests for endpoint/status/payload requirements.
 - Use ids like TC_UI_001 and TC_API_001.
+- Include requirementId for every test case.
+- Every test case must include title, priority, tags, testType, and expectedResult.
 - Use priority: High, Medium, or Low.
 - Use testType: Smoke, Regression, or Negative.
 - For UI steps, only use: goto, fill, click.
@@ -23,5 +25,4 @@ Rules:
 - For visible assertions, put the selector in value.
 - For textContains assertions, put the selector in selector and expected text in value.
 - For API tests, include method, endpoint, expectedStatus, expectedFields, and expectedBodyPaths when useful.
-- Every test case must include expectedResult.
 `;

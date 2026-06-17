@@ -2,7 +2,7 @@
   {
     "feature": "login",
     "scenario": "valid login",
-    "url": "",
+    "url": "https://www.saucedemo.com",
     "steps": [
       {
         "action": "goto",
@@ -49,12 +49,12 @@
       "login"
     ],
     "testType": "Smoke",
-    "expectedResult": "User logged in successfully"
+    "expectedResult": "User should login successfully with valid credentials."
   },
   {
     "feature": "login",
     "scenario": "invalid login",
-    "url": "",
+    "url": "https://www.saucedemo.com",
     "steps": [
       {
         "action": "goto",
@@ -102,29 +102,14 @@
       "login"
     ],
     "testType": "Smoke",
-    "expectedResult": "Error message displayed"
+    "expectedResult": "User should see error message for invalid credentials."
   },
   {
     "feature": "",
     "scenario": "",
     "url": "",
     "steps": [],
-    "assertions": [
-      {
-        "action": "statusCode",
-        "value": 200
-      },
-      {
-        "action": "bodyContains",
-        "selector": "id",
-        "value": "1"
-      },
-      {
-        "action": "bodyContains",
-        "selector": "email",
-        "value": "user@example.com"
-      }
-    ],
+    "assertions": [],
     "method": "GET",
     "endpoint": "/users/1",
     "bodyKey": "",
@@ -144,58 +129,15 @@
       "user"
     ],
     "testType": "Smoke",
-    "expectedResult": "User details retrieved successfully"
+    "expectedResult": "API should return user details for valid user id.",
+    "title": "API should return user details for valid user id."
   },
   {
     "feature": "",
     "scenario": "",
     "url": "",
     "steps": [],
-    "assertions": [
-      {
-        "action": "statusCode",
-        "value": 404
-      }
-    ],
-    "method": "GET",
-    "endpoint": "/users/999999",
-    "bodyKey": "",
-    "schema": "",
-    "expectedFields": [],
-    "id": "TC_API_002",
-    "requirementId": "REQ_API_USER_002",
-    "type": "API",
-    "expectedStatus": 404,
-    "priority": "Medium",
-    "tags": [
-      "negative",
-      "api",
-      "user"
-    ],
-    "testType": "Negative",
-    "expectedResult": "404 returned for invalid user id"
-  },
-  {
-    "feature": "",
-    "scenario": "",
-    "url": "",
-    "steps": [],
-    "assertions": [
-      {
-        "action": "statusCode",
-        "value": 201
-      },
-      {
-        "action": "bodyContains",
-        "selector": "title",
-        "value": "Test Post"
-      },
-      {
-        "action": "bodyContains",
-        "selector": "userId",
-        "value": "1"
-      }
-    ],
+    "assertions": [],
     "method": "POST",
     "endpoint": "/posts",
     "bodyKey": "createPost",
@@ -204,7 +146,7 @@
       "title",
       "userId"
     ],
-    "id": "TC_API_003",
+    "id": "TC_API_002",
     "requirementId": "REQ_API_POST_001",
     "type": "API",
     "expectedStatus": 201,
@@ -215,29 +157,48 @@
       "post"
     ],
     "testType": "Smoke",
-    "expectedResult": "Post created successfully"
+    "expectedResult": "API should create post with valid payload.",
+    "title": "API should create post with valid payload."
   },
   {
     "feature": "",
     "scenario": "",
     "url": "",
     "steps": [],
-    "assertions": [
-      {
-        "action": "statusCode",
-        "value": 201
-      },
-      {
-        "action": "bodyContains",
-        "selector": "body",
-        "value": "Test Body"
-      }
+    "assertions": [],
+    "method": "GET",
+    "endpoint": "/users/999999",
+    "bodyKey": "",
+    "schema": "",
+    "expectedFields": [],
+    "id": "TC_API_003",
+    "requirementId": "REQ_API_USER_002",
+    "type": "API",
+    "expectedStatus": 404,
+    "priority": "Medium",
+    "tags": [
+      "negative",
+      "api",
+      "user"
     ],
+    "testType": "Negative",
+    "expectedResult": "API should return 404 for invalid user id.",
+    "title": "API should return 404 for invalid user id."
+  },
+  {
+    "feature": "",
+    "scenario": "",
+    "url": "",
+    "steps": [],
+    "assertions": [],
     "method": "POST",
     "endpoint": "/posts",
     "bodyKey": "createPostMissingTitle",
     "schema": "",
-    "expectedFields": [],
+    "expectedFields": [
+      "body",
+      "userId"
+    ],
     "id": "TC_API_004",
     "requirementId": "REQ_API_POST_002",
     "type": "API",
@@ -249,29 +210,15 @@
       "post"
     ],
     "testType": "Negative",
-    "expectedResult": "Post created with missing title"
+    "expectedResult": "API should handle missing title in create post request.",
+    "title": "API should handle missing title in create post request."
   },
   {
     "feature": "",
     "scenario": "",
     "url": "",
     "steps": [],
-    "assertions": [
-      {
-        "action": "statusCode",
-        "value": 200
-      },
-      {
-        "action": "bodyContains",
-        "selector": "title",
-        "value": "Updated Post"
-      },
-      {
-        "action": "bodyContains",
-        "selector": "body",
-        "value": "Test Body"
-      }
-    ],
+    "assertions": [],
     "method": "PUT",
     "endpoint": "/posts/1",
     "bodyKey": "updatePost",
@@ -293,29 +240,22 @@
       "put"
     ],
     "testType": "Regression",
-    "expectedResult": "Post updated successfully using PUT request"
+    "expectedResult": "API should update post using PUT request.",
+    "title": "API should update post using PUT request."
   },
   {
     "feature": "",
     "scenario": "",
     "url": "",
     "steps": [],
-    "assertions": [
-      {
-        "action": "statusCode",
-        "value": 200
-      },
-      {
-        "action": "bodyContains",
-        "selector": "title",
-        "value": "Test Post"
-      }
-    ],
+    "assertions": [],
     "method": "PATCH",
     "endpoint": "/posts/1",
     "bodyKey": "patchPost",
     "schema": "",
-    "expectedFields": [],
+    "expectedFields": [
+      "title"
+    ],
     "id": "TC_API_006",
     "requirementId": "REQ_API_POST_004",
     "type": "API",
@@ -328,19 +268,15 @@
       "patch"
     ],
     "testType": "Regression",
-    "expectedResult": "Post partially updated successfully using PATCH request"
+    "expectedResult": "API should partially update post using PATCH request.",
+    "title": "API should partially update post using PATCH request."
   },
   {
     "feature": "",
     "scenario": "",
     "url": "",
     "steps": [],
-    "assertions": [
-      {
-        "action": "statusCode",
-        "value": 200
-      }
-    ],
+    "assertions": [],
     "method": "DELETE",
     "endpoint": "/posts/1",
     "bodyKey": "",
@@ -358,6 +294,94 @@
       "delete"
     ],
     "testType": "Regression",
-    "expectedResult": "Post deleted successfully using DELETE request"
+    "expectedResult": "API should delete post using DELETE request.",
+    "title": "API should delete post using DELETE request."
+  },
+  {
+    "feature": "checkout",
+    "scenario": "select product and complete purchase",
+    "url": "https://www.saucedemo.com",
+    "steps": [
+      {
+        "action": "goto",
+        "value": "/"
+      },
+      {
+        "action": "fill",
+        "selector": "#user-name",
+        "value": "ui.validUser.username"
+      },
+      {
+        "action": "fill",
+        "selector": "#password",
+        "value": "ui.validUser.password"
+      },
+      {
+        "action": "click",
+        "value": "#login-button"
+      },
+      {
+        "action": "click",
+        "value": ".inventory_item:first-child .btn_inventory"
+      },
+      {
+        "action": "click",
+        "value": ".shopping_cart_link"
+      },
+      {
+        "action": "click",
+        "value": "#checkout"
+      },
+      {
+        "action": "fill",
+        "selector": "#first-name",
+        "value": "ui.checkoutUser.firstName"
+      },
+      {
+        "action": "fill",
+        "selector": "#last-name",
+        "value": "ui.checkoutUser.lastName"
+      },
+      {
+        "action": "fill",
+        "selector": "#postal-code",
+        "value": "ui.checkoutUser.postalCode"
+      },
+      {
+        "action": "click",
+        "value": "#continue"
+      },
+      {
+        "action": "click",
+        "value": "#finish"
+      }
+    ],
+    "assertions": [
+      {
+        "action": "urlContains",
+        "value": "checkout-complete"
+      },
+      {
+        "action": "visible",
+        "value": ".complete-header"
+      }
+    ],
+    "method": "",
+    "endpoint": "",
+    "bodyKey": "",
+    "schema": "",
+    "expectedFields": [],
+    "id": "TC_UI_003",
+    "requirementId": "REQ_UI_CHECKOUT_001",
+    "type": "UI",
+    "title": "User should login, select a product, complete checkout, and finish the purchase successfully.",
+    "priority": "High",
+    "tags": [
+      "smoke",
+      "ui",
+      "checkout"
+    ],
+    "testType": "Smoke",
+    "expectedResult": "User should login, select a product, complete checkout, and finish the purchase successfully."
   }
 ]
